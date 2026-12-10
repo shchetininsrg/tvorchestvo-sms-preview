@@ -19,7 +19,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--dn-white);
@@ -27,8 +27,10 @@ body {
   font-family: 'Tvorchestvo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
+section[id] { scroll-margin-top: 72px; }
 
 .dn-wrap {
   max-width: 1280px;
@@ -903,14 +905,18 @@ body {
 }
 @media (max-width: 720px) {
   :root { --dn-header-h: 56px; }
+  section[id] { scroll-margin-top: 62px; }
   .dn-wrap, .dn-header-in, .dn-hero-top, .dn-hero-title-wrap { padding: 0 16px; }
   .dn-tel, .dn-hcta-hide { display: none; }
-  .dn-hero { height: auto; min-height: 100svh; }
+  .dn-hero { height: auto; min-height: 0; max-height: none; }
   .dn-hero-visual {
+    flex: none;
+    height: 310px;
     min-height: 310px;
     padding: 18px 0 22px;
     background-position: 56% 52%;
   }
+  .dn-dock-left, .dn-dock-right, .dn-fcard, .dn-form-left, .dn-form-right { min-width: 0; }
   .dn-ready-badge, .dn-for-pill { height: 32px; font-size: 11px; padding: 0 10px; }
   .dn-ready-badge { padding-left: 6px; }
   .dn-bolt-box { width: 20px; height: 20px; }
